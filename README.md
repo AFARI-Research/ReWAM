@@ -35,6 +35,8 @@
 ## Overview
 In this repository, we use DINOv3 and V-JEPA 2.1 as examples to show how the ReWAM framework works with ViT-style image and video encoders, respectively. *Users can follow the corresponding RAE recipe as a starting point to integrate other encoders, such as SigLIP2 or Depth Anything 3 (DA3), and build a custom world representation for world modeling and world-action modeling.*
 
+![ReWAM framework overview](assets/teaser.png)
+
 ## Installation
 
 Use Python>=3.11 with a PyTorch 2.6 CUDA-compatible driver.
@@ -48,8 +50,6 @@ source setup_uv_env.sh
 ```
 
 ## Prepare weights
-
-### Download ReWAM weights
 
 ReWAM weights are hosted on both registries. [Hugging Face · tracywei/ReWAM](https://huggingface.co/tracywei/ReWAM) · [ModelScope · despertracy/ReWAM](https://modelscope.cn/models/despertracy/ReWAM)
 
@@ -139,7 +139,7 @@ V-JEPA 2.1 uses the released `wm_vjepa21.pt` and `wam_vjepa21.pt` under `$REWAM_
 bash scripts/rollout.sh vjepa21 --token 93080b4cb0435e4a generation.future_frames=16
 ```
 
-DINOv3 subsamples the WM's frame latents for the 2 Hz WAM. V-JEPA 2.1 encodes two frames per latent, so its planner re-encodes the 2 Hz subsample of the decoded RGB history. Its WM continues to autoregress on 4 Hz tubelet latents. In both chains, WAM proposes four seconds of motion and replans every two seconds. Set `driving_command.source=gt` to follow the real-world GT commands and hold the last command after the sequence ends. However, since GT future and generated future are gradually unmatched as auto-regressive rollout proceeding, it does not ensure meaningful long-horizon rollout results. Therefore, we use `straight` by default for stablization.
+DINOv3 subsamples the WM's frame latents for the 2 Hz WAM. V-JEPA 2.1 encodes two frames per latent, so its planner re-encodes the 2 Hz subsample of the decoded RGB history. Its WM continues to autoregress on 4 Hz tubelet latents. In both chains, WAM proposes four seconds of motion and replans every two seconds. Set `driving_command.source=gt` to follow the real-world GT commands and hold the last command after the sequence ends. However, since GT future and generated future are gradually unmatched as autoregressive rollout proceeding, it does not ensure meaningful long-horizon rollout results. Therefore, we use `straight` by default for stablization.
 
 ## Train
 
@@ -242,13 +242,11 @@ NPROC_PER_NODE=8 bash scripts/evaluate.sh navhard dinov3_eti_cache --metric-cach
 
 ## Acknowledgement
 
-We thank the developers and maintainers of these projects for their contributions to the open-source community.
-
-- [NAVSIM](https://github.com/autonomousvision/navsim)
-- [nuPlan](https://github.com/motional/nuplan-devkit)
-- [RAE](https://github.com/bytetriper/RAE)
-- [RAEv2](https://github.com/nanovisionx/RAEv2)
-- [ReCogDrive](https://github.com/xiaomi-research/recogdrive)
-- [Epona](https://github.com/Kevin-thu/Epona)
-- [DriveVLA-W0](https://github.com/BraveGroup/DriveVLA-W0)
-- [DriveVA](https://github.com/xiaomi-mlab/DriveVA)
+We thank these projects for their contributions to the open-source community: [NAVSIM](https://github.com/autonomousvision/navsim),
+[nuPlan](https://github.com/motional/nuplan-devkit),
+[RAE](https://github.com/bytetriper/RAE),
+[RAEv2](https://github.com/nanovisionx/RAEv2),
+[ReCogDrive](https://github.com/xiaomi-research/recogdrive),
+[Epona](https://github.com/Kevin-thu/Epona),
+[DriveVLA-W0](https://github.com/BraveGroup/DriveVLA-W0),
+[DriveVA](https://github.com/xiaomi-mlab/DriveVA), etc.
