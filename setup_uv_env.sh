@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Source from the release root after activating the Python environment.
+export REWAM_ROOT="$(pwd -P)"
+export REWAM_OUTPUT_ROOT="${REWAM_OUTPUT_ROOT:-${REWAM_ROOT}/outputs}"
+export REWAM_WEIGHTS="${REWAM_WEIGHTS:-${REWAM_ROOT}/weights}"
+export REWAM_BACKBONES="${REWAM_BACKBONES:-${REWAM_ROOT}/backbones}"
+export DINOV3_CKPT_DIR="${DINOV3_CKPT_DIR:-${REWAM_BACKBONES}/dinov3}"
+export NUPLAN_DATA_ROOT="${NUPLAN_DATA_ROOT:-${REWAM_ROOT}/data/nuplan}"
+export NUPLAN_PROCESSED_ROOT="${NUPLAN_PROCESSED_ROOT:-${NUPLAN_DATA_ROOT}/processed_4hz}"
+export NUPLAN_MAPS_ROOT="${NUPLAN_MAPS_ROOT:-${NUPLAN_DATA_ROOT}/maps}"
+export NUPLAN_MAP_VERSION="${NUPLAN_MAP_VERSION:-nuplan-maps-v1.0}"
+export OPENSCENE_DATA_ROOT="${OPENSCENE_DATA_ROOT:-${REWAM_ROOT}/data/navsim}"
+export NAVSIM_V1_SOURCE="${NAVSIM_V1_SOURCE:-${REWAM_ROOT}/devkits/navsim_v1}"
+export NAVSIM_V2_SOURCE="${NAVSIM_V2_SOURCE:-${REWAM_ROOT}/devkits/navsim_v2}"
+export PYTHONPATH="${REWAM_ROOT}/src:${REWAM_ROOT}/scripts:${REWAM_ROOT}${PYTHONPATH:+:${PYTHONPATH}}"

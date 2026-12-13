@@ -1,0 +1,9 @@
+- token: "93080b4cb0435e4a"
+  category: straight
+  nuplan_log_name: "2021.08.30.14.54.34_veh-40_00334_00419"
+- token: "12f2dccfb88957f9"
+  category: braking
+  nuplan_log_name: "2021.09.29.18.19.40_veh-28_00844_01218"
+- token: "c054f473288d5515"
+  category: braking
+  nuplan_log_name: "2021.08.30.14.54.34_veh-40_00439_00835"

@@ -1,0 +1,51 @@
+wm:
+  train_config_path: configs/wm_vjepa21_train_navsim.yaml
+  checkpoint_path: ${oc.env:REWAM_WEIGHTS}/wm_vjepa21.pt
+  use_ema: true
+  history_frames: 4
+  num_pred_frames: 4
+  num_inference_steps: 3
+  precision: bf16
+  seed: 0
+wam:
+  train_config_path: configs/wam_vjepa21_eval.yaml
+  checkpoint_path: ${oc.env:REWAM_WEIGHTS}/wam_vjepa21.pt
+  use_ema: true
+  input_fps: 2
+  history_frames: 4
+  future_steps: 8
+  num_inference_steps: 3
+  replan_interval_frames_4hz: 8
+  precision: bf16
+  seed: 1000000
+driving_command:
+  source: straight
+  straight_value:
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+output_dir: ${oc.env:REWAM_OUTPUT_ROOT}/rollout_vjepa21
+generation:
+  sample_fps: 4
+  history_frames: 7
+  future_frames: 240
+data:
+  processed_root: ${oc.env:NUPLAN_PROCESSED_ROOT}
+  split: test
+  timestamp_tolerance_us: 50000
+  max_pose_jump_m: 20.0
+  camera: CAM_F0
+  image_size:
+  - 272
+  - 480
+trajectory_visualization:
+  future_frames: 16
+outputs:
+  show_driving_command: false
+  skip_existing: true
+  save_raw_video: true
+  save_trajectory_video: true
+  save_gt_comparison: true
+  save_plan_data: true
+  video_fps: 4

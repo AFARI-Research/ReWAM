@@ -1,0 +1,215 @@
+agent:
+  _target_: evaluation.agent.WAMAgent
+  checkpoint_path: ${oc.env:REWAM_WEIGHTS}/wam_dinov3_eti_cache.pt
+  num_inference_steps: 3
+  precision: fp32
+  undistort: true
+  action_mode: trajectory
+
+model:
+  mot_type: ddt
+  wam_type: wam_eti_cache
+  mask_type: wam_action_first
+  action_mode: trajectory
+  num_hist_frames: 4
+  checkpoint_block_indices: [0, 1, 2, 3]
+  prediction: x
+  video_prediction: null
+  action_prediction: null
+  repa_coeff: 0.0
+  base_model_coeff: 0.0
+  action_loss_weight: 5.0
+  video_latent_patch_size: 1
+  use_driving_command: true
+  use_ego_status: true
+  normalize_ego_status: true
+  ego_status_mean:
+  - 4.743507
+  - -0.049458
+  - -0.032625
+  - 0.124292
+  ego_status_std:
+  - 3.168489
+  - 0.093259
+  - 0.778593
+  - 0.660646
+  ego_status_clip: 5.0
+  video_expert:
+    target: models.wam.video_transformer.VideoTransformerWithGuidance
+    params:
+      latent_dim: 1024
+      enc_hidden_size: 1024
+      dec_hidden_size: 1536
+      enc_depth: 10
+      dec_depth: 2
+      enc_num_heads: 16
+      dec_num_heads: 16
+      mlp_ratio: 4.0
+      num_t_tokens: 4
+      rope_freq_t: 100.0
+      rope_freq_h: 100.0
+      rope_freq_w: 100.0
+      encoder_input_size:
+      - 272
+      - 480
+      patch_size: 16
+      gradient_checkpointing: true
+      enable_repa: false
+      base_model_depth: 4
+  action_expert:
+    target: models.wam.action_ddt.ActionDDT
+    params:
+      action_dim: 3
+      input_dim: 512
+      enc_hidden_size: 512
+      dec_hidden_size: 1024
+      enc_depth: 10
+      dec_depth: 2
+      enc_num_heads: 16
+      dec_num_heads: 16
+      enc_attn_dim: 1024
+      dec_attn_dim: 1536
+      mlp_ratio: 4.0
+      num_t_tokens: 4
+      num_hist_steps: 4
+      rope_freq_t: 100.0
+      gradient_checkpointing: true
+  action_encoder:
+    target: models.wam.action_encoder.ActionEncoder
+    params:
+      action_dim: 3
+      hidden_dim: 512
+      fourier_dim: 128
+      pose_x_bound: 50.0
+      pose_y_bound: 10.0
+      yaw_bound: 1.2
+      rope_freq: 100.0
+      max_steps: 32
+rae:
+  target: models.rae.image.ImageRAE
+  params:
+    encoder_string: dinov3mls-vit-l16[layers=11.13.15.17.19.21.23]
+    resolution:
+    - 272
+    - 480
+    decoder_params:
+      decoder_hidden_size: 1152
+      decoder_num_hidden_layers: 28
+      decoder_num_attention_heads: 16
+      decoder_intermediate_size: 4096
+      patch_size: 16
+      num_channels: 3
+      num_patches: 510
+    pretrained_decoder_path: null
+    noise_tau: 0.0
+    normalization_stat_path: ${oc.env:REWAM_WEIGHTS}/stats_dinov3.pt
+rae_ckpt: ${oc.env:REWAM_WEIGHTS}/rae_dinov3.pt
+training:
+  action_sampling_steps: 3
+  timestep_sampling: independent
+  flow_matching_video:
+    latent_dim: 1024
+    reference_dim: 4096
+    per_frame: true
+    time_dist_type: uniform
+    time_dist_mu: 0.0
+    time_dist_sigma: 1.0
+    sample_steps: 10
+    sampling_method: euler
+    sample_fps: 4
+    use_time_shift: true
+    time_shift: 5.0
+  flow_matching_action:
+    latent_dim: 3
+    reference_dim: 9
+    per_frame: true
+    time_dist_type: uniform
+    time_dist_mu: 0.0
+    time_dist_sigma: 1.0
+    sample_steps: 10
+    sampling_method: euler
+    use_time_shift: true
+    time_shift: 5.0
+  num_hist_frames: 4
+  action_loss_weight: 5.0
+  guidance:
+    ig_scale: 1.0
+    ig_t_min: 0.0
+    ig_t_max: 1.0
+
+proposal_sampling:
+  _target_: nuplan.planning.simulation.trajectory.trajectory_sampling.TrajectorySampling
+  _convert_: all
+  num_poses: 40
+  interval_length: 0.1
+simulator:
+  _target_: navsim.planning.simulation.planner.pdm_planner.simulation.pdm_simulator.PDMSimulator
+  _convert_: all
+  proposal_sampling: ${proposal_sampling}
+scorer_pdms:
+  _target_: navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorer
+  _convert_: all
+  proposal_sampling: ${proposal_sampling}
+  config:
+    _target_: navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorerConfig
+    _convert_: all
+    progress_weight: 5.0
+    ttc_weight: 5.0
+    comfortable_weight: 2.0
+    driving_direction_weight: 0.0
+    driving_direction_horizon: 1.0
+    driving_direction_compliance_threshold: 2.0
+    driving_direction_violation_threshold: 6.0
+    stopped_speed_threshold: 0.005
+    progress_distance_threshold: 5.0
+scorer_epdms:
+  _target_: navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorer
+  _convert_: all
+  proposal_sampling: ${proposal_sampling}
+  config:
+    _target_: navsim.planning.simulation.planner.pdm_planner.scoring.pdm_scorer.PDMScorerConfig
+    _convert_: all
+    progress_weight: 5.0
+    ttc_weight: 5.0
+    lane_keeping_weight: 2.0
+    history_comfort_weight: 2.0
+    two_frame_extended_comfort_weight: 2.0
+    driving_direction_horizon: 1.0
+    driving_direction_compliance_threshold: 2.0
+    driving_direction_violation_threshold: 6.0
+    stopped_speed_threshold: 0.005
+    future_collision_horizon_window: 1.0
+    progress_distance_threshold: 5.0
+    lane_keeping_deviation_limit: 0.5
+    lane_keeping_horizon_window: 2.0
+    human_penalty_filter: true
+traffic_agents_policy:
+  non_reactive:
+    _target_: navsim.traffic_agents_policies.log_replay_traffic_agents.LogReplayTrafficAgents
+    _convert_: all
+  reactive:
+    _target_: navsim.traffic_agents_policies.navsim_IDM_traffic_agents.NavsimIDMTrafficAgents
+    _convert_: all
+    idm_agents_observation:
+      _target_: navsim.planning.simulation.observation.navsim_idm_agents.NavsimIDMAgents
+      _convert_: all
+      target_velocity: 10
+      min_gap_to_lead_agent: 1.0
+      headway_time: 1.5
+      accel_max: 1.0
+      decel_max: 2.0
+      open_loop_detections_types: []
+      minimum_path_length: 20
+      planned_trajectory_samples: null
+      planned_trajectory_sample_interval: null
+      radius: 100
+      add_open_loop_parked_vehicles: true
+      idm_snap_threshold: 3.0
+traffic_agents: non_reactive
+navsim_log_path: ${oc.env:OPENSCENE_DATA_ROOT}/navsim_logs/test
+sensor_blobs_path: ${oc.env:OPENSCENE_DATA_ROOT}/sensor_blobs/test
+original_sensor_path: ${sensor_blobs_path}
+synthetic_sensor_path: ${oc.env:OPENSCENE_DATA_ROOT}/navhard_two_stage/sensor_blobs
+synthetic_scenes_path: ${oc.env:OPENSCENE_DATA_ROOT}/navhard_two_stage/synthetic_scene_pickles
+save_visualizations: false
+limit_tokens: 0
