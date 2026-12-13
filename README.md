@@ -2,9 +2,9 @@
 
 
 <p align="center">
-  <a href="mailto:weidongxu@westlake.edu.cn">Dongxu Wei</a>
+  <a href="https://wswdx.github.io/">Dongxu Wei</a>
   &nbsp;·&nbsp;
-  <a href="https://scholar.google.com/citations?user=f-D5NxIAAAAJ">Minqing Huang</a>
+  <a href="mailto:mqhuang1211@gmail.com">Minqing Huang</a>
   &nbsp;·&nbsp;
   <a href="mailto:zhoutingguang@qianli-drive.com">Tingguang Zhou</a>
   &nbsp;·&nbsp;
@@ -37,7 +37,7 @@
 
 In this repository, we use DINOv3 and V-JEPA 2.1 as examples to show how the ReWAM framework works with ViT-style image and video encoders, respectively.
 
-*Users can follow the corresponding RAE recipe as a starting point to integrate other encoders, such as SigLIP2 or Depth Anything 3 (DA3), and build a custom world representation for world modeling and world-action modeling.*
+*Users can follow the corresponding RAE recipe as a starting point to integrate other encoders, such as SigLIP2 or Depth Anything 3 (DA3), and build a custom world representation for world modeling and world-action modeling. We also encourage users to extend ReWAM to build representation-centric models for robotic manipulation. Pull requests are welcome!*
 
 ![ReWAM framework overview](assets/teaser.png)
 
