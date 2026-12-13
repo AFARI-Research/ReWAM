@@ -33,7 +33,11 @@
 
 
 ## Overview
-In this repository, we use DINOv3 and V-JEPA 2.1 as examples to show how the ReWAM framework works with ViT-style image and video encoders, respectively. *Users can follow the corresponding RAE recipe as a starting point to integrate other encoders, such as SigLIP2 or Depth Anything 3 (DA3), and build a custom world representation for world modeling and world-action modeling.*
+**ReWAM is light-weight (698M params) but achieves strong planning performance, reaching 91.6 PDMS on NAVSIM-v1 and 91.7 EPDMS on NAVSIM-v2. Its efficient variant can even retain the performance with only 59 ms inference time cost.**
+
+In this repository, we use DINOv3 and V-JEPA 2.1 as examples to show how the ReWAM framework works with ViT-style image and video encoders, respectively.
+
+*Users can follow the corresponding RAE recipe as a starting point to integrate other encoders, such as SigLIP2 or Depth Anything 3 (DA3), and build a custom world representation for world modeling and world-action modeling.*
 
 ![ReWAM framework overview](assets/teaser.png)
 
