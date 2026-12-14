@@ -103,6 +103,8 @@ The 2 Hz WAM trains and evaluates directly on the unpacked NAVSIM logs and senso
 
 ### Standard WAM rollout
 
+[![Watch the standard WAM demo showing recorded and generated turns alongside the BEV trajectories](assets/consistent_world_action.jpg)](https://wswdx.github.io/ReWAM/assets/videos/consistent_world_action.mp4)
+
 The example looks up `navtest` token `ac019d81388056be` in the native NAVSIM 2 Hz logs. Standalone WAM visualization uses the corresponding logs, the camera blobs, the maps, and the WAM weights. The model takes four history images and the observed driving command. The resulting `comparison.mp4` shows 4-second future GT, generated future video, generated future trajectory, and a fixed-view BEV with GT map and object annotations. Both front-camera panels show the remaining trajectory on each frame.
 
 ```bash
@@ -117,6 +119,8 @@ For V-JEPA 2.1, use `configs/wam_vjepa21_eval.yaml` and `wam_vjepa21.pt` with th
 
 ### Counterfactual reasoning
 
+[![Watch the same driving history lead to different futures under left, straight, and right commands](assets/counterfactual_imagination.jpg)](https://wswdx.github.io/ReWAM/assets/videos/counterfactual_imagination.mp4)
+
 The example uses the native NAVSIM 2 Hz camera window for token `87f7b4b94e2b5264`. You can specify any NAVSIM token to visualize the generated outcomes of different commands for specific cases. Each command shares the same four history frames, ego state and sampling seed. The 2×2 `counterfactual_comparison.mp4` shows GT, Left, Straight and Right with trajectories projected onto each frame. The script also saves the individual panels as 2 FPS videos.
 
 ```bash
@@ -128,6 +132,8 @@ python scripts/infer_wam.py \
 ```
 
 ### WM + WAM long-horizon rollouts
+
+[![Watch the world model and planner roll out up to 60 seconds from a shared driving history](assets/long_horizon.jpg)](https://wswdx.github.io/ReWAM/assets/videos/long_horizon.mp4)
 
 Pass `--token` to select an anchor as context in the processed 4 Hz NuPlan test sequences. The launcher finds the corresponding consecutive history frames through the anchor and any available GT frames after it. The default horizon is 60 seconds. Use `generation.future_frames=16` for a four-second check.
 
@@ -219,6 +225,14 @@ NPROC_PER_NODE=8 bash scripts/train.sh wam wam_dinov3_eti_cache_train
 ```
 
 ## Quantitative WAM evaluation
+
+Reproduction reference scores for the released DINOv3 joint-denoising WAM (IWE). [Project results](https://wswdx.github.io/ReWAM/#planning)
+
+| Benchmark | Split | Metric | Reference score |
+| --- | --- | --- | ---: |
+| NAVSIM v1 | `navtest` | PDMS | 91.6 |
+| NAVSIM v2 | `navtest` | EPDMS | 91.7 |
+| NAVSIM v2 | `navhard_two_stage` | EPDMS | 39.3 |
 
 Run all three commands from the same shell. The launcher selects the NAVSIM backend for each run.
 
