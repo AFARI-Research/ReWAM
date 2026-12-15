@@ -18,7 +18,7 @@
 </p>
 
 <h3 align="center">
-  <a href="https://arxiv.org/abs/2xxx.xxxxx">Paper</a> |
+  <a href="https://arxiv.org/abs/2612.22746">Paper</a> |
   <a href="https://wswdx.github.io/ReWAM">Project Page</a> |
   <a href="https://huggingface.co/tracywei/ReWAM">Models</a>
 </h3>
@@ -28,8 +28,8 @@
 
 ## News
 
-- **2026-12-14** — Code and pretrained weights released.
-- **2026-12-14** — Paper was released on [arXiv](https://arxiv.org/abs/xxxx.xxxxx).
+- **2026-12-15** — Code and pretrained weights released.
+- **2026-12-15** — Paper was released on [arXiv](https://arxiv.org/abs/2612.22746).
 
 
 ## Overview
@@ -268,3 +268,19 @@ We thank these projects for their contributions to the open-source community: [N
 [Epona](https://github.com/Kevin-thu/Epona),
 [DriveVLA-W0](https://github.com/BraveGroup/DriveVLA-W0),
 [DriveVA](https://github.com/xiaomi-mlab/DriveVA), etc.
+
+## Citation
+
+If you use ReWAM in your research, please cite:
+
+```bibtex
+@misc{wei2026rewam,
+      title={ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling}, 
+      author={Dongxu Wei and Minqing Huang and Tingguang Zhou and Hangning Zhou and Feiyang Tan and Mu Yang and Peidong Liu},
+      year={2026},
+      eprint={2612.22746},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.22746}, 
+}
+```
