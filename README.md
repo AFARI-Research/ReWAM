@@ -1,4 +1,4 @@
-<h1 align="center">🤖 ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling</h1>
+<h1 align="center">[ICLR 2027] 🤖 ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling</h1>
 
 
 <p align="center">
@@ -28,6 +28,7 @@
 
 ## News
 
+- **2026-12-17** — Our paper is accepted to ICLR 2027 with ratings of 4/3/3. Congrats to all co-authors 🎉.
 - **2026-12-15** — Code and pretrained weights released.
 - **2026-12-15** — Paper was released on [arXiv](https://arxiv.org/abs/2612.22746).
 
